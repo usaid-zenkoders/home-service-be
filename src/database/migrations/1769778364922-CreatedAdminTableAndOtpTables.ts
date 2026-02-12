@@ -1,7 +1,7 @@
 import { MigrationInterface, QueryRunner } from "typeorm";
 
 export class CreatedAdminTableAndOtpTables1769778364922 implements MigrationInterface {
-  name = "CreatedAdminTable1769778364922";
+  name = "CreatedAdminTableAndOtpTables1769778364922";
 
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(

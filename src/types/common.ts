@@ -1,6 +1,7 @@
 // Common types that do not belong to any specific category.
 
 // import { User } from 'src/modules/features/users/entities/user.entity'
+import { AdminEntity } from "src/modules/features/admin/entities/admin.entity";
 import { ObjectLiteral } from "typeorm";
 
 export enum AuthorizationHeader {
@@ -20,7 +21,7 @@ export interface JWT {
   email?: string;
 }
 
-export interface AuthenticatedRequest<UserT = any> extends Request {
+export interface AuthenticatedRequest<UserT = AdminEntity> extends Request {
   user: UserT;
 }
 
@@ -37,10 +38,8 @@ export interface IResponse<T = never> {
 }
 
 export interface IPaginatedResponse<T = never> {
-  message: string;
-  success: boolean;
   data?: T;
-  meta: IMetaData;
+  meta: PaginationMeta;
 }
 export interface IPaginatedResponseWithSomeRawResult<T = never> {
   message: string;
@@ -63,6 +62,19 @@ export interface AllUsersFilteredRes {
     limit: number;
     skip: number;
   };
+}
+
+export interface PaginationMeta {
+  skip: number;
+  take: number;
+  total: number;
+}
+export interface BreadCrumbsData {
+  propertyName: string;
+  propertySpaceName: string;
+  propertyFloorName: string | null;
+  propertyFloorId: string | null;
+  propertyItemName: string | null;
 }
 
 export interface sendInvite {

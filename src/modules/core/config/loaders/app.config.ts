@@ -19,6 +19,7 @@ Environment: ${config.environment}
 Port: ${config.port}
 Timezone: ${config.timezone}
 DashboardUrl: ${config.adminDashboardUrl}
+"Directory", ${__dirname}
     `);
 
   return config;

@@ -17,6 +17,7 @@ const typeOrmConfig = new DataSource({
   migrations: [join(__dirname, "migrations", "*.{ts,js}")],
   migrationsRun: false,
   synchronize: false,
+  migrationsTableName: "migrations",
 });
 
 export default typeOrmConfig;

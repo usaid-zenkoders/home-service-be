@@ -6,6 +6,7 @@ import {
   DeepPartial,
   ObjectLiteral,
   FindOptionsWhere,
+  QueryRunner,
 } from "typeorm";
 import { QueryDeepPartialEntity } from "typeorm/query-builder/QueryPartialEntity";
 
@@ -23,6 +24,14 @@ export abstract class BaseRepositoryService<
     this.logger = new Logger(entityName);
   }
 
+  // Create Query Builder
+  createQueryBuilder(alias?: string) {
+    return this.repository.createQueryBuilder(alias);
+  }
+  // Create Query Runner
+  queryRunner() {
+    return this.repository.queryRunner as QueryRunner;
+  }
   /* ---------------------------------- READ ---------------------------------- */
 
   async findAll(options?: FindManyOptions<T>): Promise<T[]> {
@@ -90,7 +99,7 @@ export abstract class BaseRepositoryService<
     return this.findById(id);
   }
 
-  async delete(id: ID) {
+  async softDelete(id: ID) {
     return this.repository.softDelete(id);
   }
 

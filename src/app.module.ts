@@ -23,6 +23,8 @@ import { HealthModule } from "./modules/core/health/health.module";
 import { AuthModule } from "./modules/core/auth/auth.module";
 import { AdminModule } from "./modules/features/admin/admin.module";
 import { MailModule } from "./modules/features/mail/mail.module";
+import { PropertyModule } from "./modules/features/property/property.module";
+import { PropertySpaceModule } from "./modules/features/property/property-space/property-space.module";
 
 @Module({
   imports: [
@@ -41,6 +43,8 @@ import { MailModule } from "./modules/features/mail/mail.module";
     AuthModule,
     AdminModule,
     MailModule,
+    PropertyModule,
+    PropertySpaceModule,
   ],
   controllers: [],
   providers: [IsUniqueConstraint],

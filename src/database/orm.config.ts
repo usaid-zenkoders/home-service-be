@@ -29,7 +29,7 @@ export const PostgreSQLConfig: TypeOrmModuleAsyncOptions = {
       username: dbConfig.user,
       password: dbConfig.password,
       database: dbConfig.database,
-      migrations: ["src/migrations/*.{ts,js}"],
+      migrations: [join(__dirname, "migrations", "*.{ts,js}")],
       entities: [
         join(__dirname, "..", "modules", "**", "entities", "*.entity.{ts,js}"),
       ],
@@ -41,6 +41,7 @@ export const PostgreSQLConfig: TypeOrmModuleAsyncOptions = {
       logNotifications: true,
       maxQueryExecutionTime: 300,
       logging: isProduction ? ["error"] : ["error"],
+      migrationsTableName: "migrations",
       ...(isProduction && {
         ssl: {
           rejectUnauthorized: true, // Enforces verification of the server's SSL certificate

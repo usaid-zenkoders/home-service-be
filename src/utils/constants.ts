@@ -24,3 +24,6 @@ export const SWAGGER_OPTIONS = {
 
   customSiteTitle: "HomeService API Docs",
 };
+
+export const UUID_VALIDATION_ERROR = (field: string) =>
+  `${field} must be a valid UUID`;
